@@ -1,0 +1,40 @@
+{
+  "name": "dsh-plugin-composer-enter",
+  "version": "0.1.0",
+  "description": "Composer key policy for DeepSeek Harness: a bare Enter inserts a line break, Cmd/Ctrl+Enter sends.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "plugin",
+    "composer",
+    "keyboard"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "client": {
+      "platform": "web"
+    }
+  },
+  "author": "Zhao Xin",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/owenzhao/dsh-plugin-composer-enter.git"
+  },
+  "homepage": "https://github.com/owenzhao/dsh-plugin-composer-enter#readme",
+  "bugs": {
+    "url": "https://github.com/owenzhao/dsh-plugin-composer-enter/issues"
+  }
+}
