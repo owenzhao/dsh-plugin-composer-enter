@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Composer Enter",
+    "description": "Composer key policy for DeepSeek Harness: a bare Enter inserts a line break, Cmd/Ctrl+Enter sends; also guards against stray IME submissions."
+  }
+}

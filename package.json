@@ -1,12 +1,14 @@
 {
   "name": "dsh-plugin-composer-enter",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Composer key policy for DeepSeek Harness: a bare Enter inserts a line break, Cmd/Ctrl+Enter sends.",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
     ".": "./lib/index.js",
     "./client": "./lib/client.js",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json",
     "./package.json": "./package.json"
   },
   "files": [
@@ -14,7 +16,9 @@
     "README.md",
     "README.zh.md",
     "LICENSE",
-    "cordis.patch.yml"
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg"
   ],
   "keywords": [
     "deepseek-harness",

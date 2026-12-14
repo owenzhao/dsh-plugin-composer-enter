@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "回车换行",
+    "description": "面向 DeepSeek Harness 的 composer 键位插件：回车只换行，发送要按 ⌘/Ctrl+Enter；也挡住输入法转录触发的误提交。"
+  }
+}
