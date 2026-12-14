@@ -1,0 +1,3 @@
+- insert:
+    - id: composer-enter
+      name: dsh-plugin-composer-enter

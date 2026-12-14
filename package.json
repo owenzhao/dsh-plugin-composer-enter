@@ -13,7 +13,8 @@
     "lib",
     "README.md",
     "README.zh.md",
-    "LICENSE"
+    "LICENSE",
+    "cordis.patch.yml"
   ],
   "keywords": [
     "deepseek-harness",
@@ -24,6 +25,9 @@
   ],
   "license": "MIT",
   "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
     "client": {
       "platform": "web"
     }
@@ -36,5 +40,8 @@
   "homepage": "https://github.com/owenzhao/dsh-plugin-composer-enter#readme",
   "bugs": {
     "url": "https://github.com/owenzhao/dsh-plugin-composer-enter/issues"
+  },
+  "engines": {
+    "dsh": ">=0.2.2-rc.1"
   }
 }

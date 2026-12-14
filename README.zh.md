@@ -5,6 +5,8 @@ kind: "package-reference"
 
 # dsh-plugin-composer-enter
 
+> [DSH 插件总览](https://owenzhao.github.io/dsh-plugins/) · 我的 DeepSeek Harness 插件合集
+
 把 DSH 输入框的回车键改掉：**回车只换行，发送按 ⌘/Ctrl+Enter**（或右上角的发送按钮）。
 
 DSH 自带的键位里，Enter 发送是写死在 composer 键盘映射里的固定项（设置 → 键盘快捷键里那一行是灰色不可改的），所以这个插件在浏览器侧接管这一颗键。
@@ -33,21 +35,15 @@ DSH 自带的键位里，Enter 发送是写死在 composer 键盘映射里的固
 
 ## 安装
 
-```bash
-# 1. 把插件挂进 profile
-cd ~/.dsh/profiles/desktop
-pnpm add link:/绝对路径/dsh-plugin-composer-enter
-
-# 2. 在 cordis.patch.yml 里插入插件
+```sh
+dsh plugin --profile <profile> add github:owenzhao/dsh-plugin-composer-enter
 ```
 
-```yaml
-- insert:
-    - id: composer-enter
-      name: dsh-plugin-composer-enter
-```
+这个包是 bundle：`dsh.bundle.patch` 会自己插入 `composer-enter` 那一行，不需要再手动改 `cordis.patch.yml`。本地 checkout 用
 
-`cordis.patch.yml` 是被监听的，改完宿主会热重载 profile；浏览器端刷新一次（或等插件图更新）后生效。
+```sh
+dsh plugin --profile <profile> add link:/绝对路径/dsh-plugin-composer-enter
+```
 
 ## 开关
 

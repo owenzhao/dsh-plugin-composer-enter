@@ -5,6 +5,8 @@ kind: "package-reference"
 
 # dsh-plugin-composer-enter
 
+> [DSH Plugins](https://owenzhao.github.io/dsh-plugins/) · my DeepSeek Harness plugin collection
+
 Retakes the Enter key in the DSH composer: **a bare Enter inserts a line break, and Cmd/Ctrl+Enter sends** (the Send button keeps working).
 
 DSH registers its Enter keymap at CRITICAL priority — it shows up in Settings → Keyboard shortcuts as a fixed, grey entry — so no later plugin can override it. This plugin takes the key at the DOM level instead.
@@ -33,20 +35,15 @@ The plugin registers a guard on the composer's Lexical editor that swallows ever
 
 ## Install
 
-```bash
-cd ~/.dsh/profiles/desktop
-pnpm add link:/absolute/path/dsh-plugin-composer-enter
+```sh
+dsh plugin --profile <profile> add github:owenzhao/dsh-plugin-composer-enter
 ```
 
-and insert the plugin in `cordis.patch.yml`:
+The package is a bundle: `dsh.bundle.patch` inserts its `composer-enter` row, so there is no manual `cordis.patch.yml` edit to make. For a local checkout, use
 
-```yaml
-- insert:
-    - id: composer-enter
-      name: dsh-plugin-composer-enter
+```sh
+dsh plugin --profile <profile> add link:/absolute/path/dsh-plugin-composer-enter
 ```
-
-`cordis.patch.yml` is watched, so the host recomposes the profile on save; refresh the page (or wait for the plugin graph update) afterwards.
 
 ## Switch
 
