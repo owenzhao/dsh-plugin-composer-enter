@@ -3,7 +3,7 @@ description: "Composer key policy for DeepSeek Harness: a bare Enter inserts a l
 kind: "package-reference"
 ---
 
-# dsh-plugin-composer-enter
+# @owenzhao/dsh-composer-enter
 
 [简体中文](./README.zh.md) | English
 

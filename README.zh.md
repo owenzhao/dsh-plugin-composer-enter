@@ -3,7 +3,7 @@ description: "面向 DeepSeek Harness 的 composer 键位插件：回车只换�
 kind: "package-reference"
 ---
 
-# dsh-plugin-composer-enter
+# @owenzhao/dsh-composer-enter
 
 简体中文 | [English](./README.md)
 
