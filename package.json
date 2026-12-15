@@ -18,7 +18,8 @@
     "LICENSE",
     "cordis.patch.yml",
     "locale",
-    "icon.svg"
+    "icon.svg",
+    "docs"
   ],
   "keywords": [
     "deepseek-harness",

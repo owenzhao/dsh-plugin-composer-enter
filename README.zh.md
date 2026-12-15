@@ -5,11 +5,17 @@ kind: "package-reference"
 
 # dsh-plugin-composer-enter
 
+简体中文 | [English](./README.md)
+
 > [DSH 插件总览](https://owenzhao.github.io/dsh-plugins/) · 我的 DeepSeek Harness 插件合集
 
 把 DSH 输入框的回车键改掉：**回车只换行，发送按 ⌘/Ctrl+Enter**（或右上角的发送按钮）。
 
 DSH 自带的键位里，Enter 发送是写死在 composer 键盘映射里的固定项（设置 → 键盘快捷键里那一行是灰色不可改的），所以这个插件在浏览器侧接管这一颗键。
+
+![在 macOS 的 DSH 输入框中按回车后，草稿留在两行](docs/screenshot.png)
+
+*macOS 真机截图：回车只换行，没有发送。*
 
 ## 行为
 
@@ -70,7 +76,3 @@ DSH 的 Enter 键位注册在 CRITICAL 优先级，后来的插件覆盖不了�
 宿主路由 `GET /composer-enter/status` 会把 `instruction` 设为 `selftest` 时，浏览器会在当前页面里跑一次自检：给输入框一个光标，发一次裸回车，看它有没有变成换行（而不是发送），然后把输入框恢复原样。结果写回同一个状态文件的 `selftest` 字段，设置页也会显示。
 
 宿主半侧改过之后需要重启 DSH 才会生效（浏览器半侧改完只要刷新页面）。
-
----
-
-- [English](./README.md)

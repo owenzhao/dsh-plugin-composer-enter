@@ -5,11 +5,17 @@ kind: "package-reference"
 
 # dsh-plugin-composer-enter
 
+[简体中文](./README.zh.md) | English
+
 > [DSH Plugins](https://owenzhao.github.io/dsh-plugins/) · my DeepSeek Harness plugin collection
 
 Retakes the Enter key in the DSH composer: **a bare Enter inserts a line break, and Cmd/Ctrl+Enter sends** (the Send button keeps working).
 
 DSH registers its Enter keymap at CRITICAL priority — it shows up in Settings → Keyboard shortcuts as a fixed, grey entry — so no later plugin can override it. This plugin takes the key at the DOM level instead.
+
+![DSH composer on macOS: pressing Enter leaves a two-line draft](docs/screenshot.png)
+
+*Real macOS app screenshot: Enter inserts a line break instead of sending.*
 
 ## Behaviour
 
@@ -68,7 +74,3 @@ The browser half reports its runtime state to the host, which writes `~/.dsh/sta
 When the host route `GET /composer-enter/status` carries `instruction: "selftest"`, the browser runs a probe in the current page: it gives the composer a caret, sends one bare Enter, and checks that a line break — not a send — came out, then restores the composer. The result lands in the `selftest` field of the same state file and shows up in the settings tab.
 
 Host-side changes need a DSH restart; browser-side changes only need a page refresh.
-
----
-
-- [中文](./README.zh.md)
