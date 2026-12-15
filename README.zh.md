@@ -42,7 +42,7 @@ DSH 自带的键位里，Enter 发送是写死在 composer 键盘映射里的固
 ## 安装
 
 ```sh
-dsh plugin --profile <profile> add github:owenzhao/dsh-plugin-composer-enter
+dsh plugin --profile <profile> add @owenzhao_is_here/dsh-composer-enter
 ```
 
 这个包是 bundle：`dsh.bundle.patch` 会自己插入 `composer-enter` 那一行，不需要再手动改 `cordis.patch.yml`。本地 checkout 用

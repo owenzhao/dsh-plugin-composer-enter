@@ -1,6 +1,6 @@
 {
   "name": "@owenzhao_is_here/dsh-composer-enter",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Composer key policy for DeepSeek Harness: a bare Enter inserts a line break, Cmd/Ctrl+Enter sends.",
   "type": "module",
   "main": "lib/index.js",

@@ -42,7 +42,7 @@ The plugin registers a guard on the composer's Lexical editor that swallows ever
 ## Install
 
 ```sh
-dsh plugin --profile <profile> add github:owenzhao/dsh-plugin-composer-enter
+dsh plugin --profile <profile> add @owenzhao_is_here/dsh-composer-enter
 ```
 
 The package is a bundle: `dsh.bundle.patch` inserts its `composer-enter` row, so there is no manual `cordis.patch.yml` edit to make. For a local checkout, use
