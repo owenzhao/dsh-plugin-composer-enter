@@ -35,9 +35,14 @@ Touch-first devices are left alone: there the return key is the only way to send
 
 ## IME guard
 
-Voice input can submit a message nobody sent. When an IME commits a transcription whose last character is a newline (WeChat's voice typing does this for every paragraph break), Lexical dispatches its Enter command with a **null payload** — no keydown, no click. DSH checks the composing state only when the payload is an event, so that dispatch submits whatever the draft holds mid-transcription: a multi-paragraph dictation sends one paragraph and keeps the rest.
+WeChat's voice "AI cleanup" can hand over several paragraphs separated by newlines in one composition. Android Chromium responds by moving the managed text node into the last paragraph and creating paragraphs Lexical does not know; when Lexical reconciles the DOM, the model keeps only that last paragraph. The earlier paragraphs vanish entirely. This is a browser/IME/Lexical coordination problem, independent of whether a send key was pressed; ordinary paste takes another path and is unaffected.
 
-The plugin registers a guard on the composer's Lexical editor that swallows every null-payload Enter. Nothing is sent and no line break is added; the committed text stays in the composer until the send button is pressed. The guard ignores the Enter switch above and is active on every platform, desktop and mobile.
+The plugin puts two guards on the composer's Lexical editor:
+
+- It records the text node and range an `insertCompositionText` is about to replace in `beforeinput`. When the following `input` command arrives it restores the DOM and node the browser mangled, then feeds the full `data` through the composer's own selection `insertText` path. Remaining duplicate `input` and `compositionend` dispatches are finished off by the plugin, so Lexical does not cut at the trailing newline a second time.
+- It keeps the original null-payload Enter guard: an Enter Lexical dispatches with no event object at the end of a composition never sends a message. Event shapes that do not enter the recovery path above still cannot send by accident.
+
+Both guards ignore the Enter switch above and are active on every platform, desktop and mobile. Multiline recovery only takes over an `insertCompositionText` whose two endpoints sit in the same ordinary text node and whose data contains a newline. Ranges across reference chips, cross-node selections, or events without a usable target range keep Lexical's own behaviour; the plugin never guesses and backfills the whole draft.
 
 ## Install
 
@@ -65,9 +70,11 @@ Step 3 is the whole trick: DSH's keymap lets Shift+Enter fall through (`if (even
 
 The IME guard uses the editor's own command map: it finds the `KEY_ENTER_COMMAND` object the composer already registered and registers against that same object at priority `12`, which `registerCommand` masks into the CRITICAL bucket and prepends, so it runs before DSH's handler and consumes the null-payload dispatch.
 
+Multiline recovery hangs off the same command map with `INPUT_COMMAND` and `COMPOSITION_END_COMMAND`, plus a capture-phase `beforeinput` listener on the editor root. `beforeinput` only reads and saves the target text node, its node-local offsets, and the structure to check around the replacement. At `input` time it puts the DOM and node back the way the model had them and calls the composer's own selection insertion path — no replacement input and no copy of DSH's layout or projection code. It only uses the node API on the Lexical editor object and the DOM target range.
+
 ## State file
 
-The browser half reports its runtime state to the host, which writes `~/.dsh/state/composer-enter.json` (intercept count, last intercept time, switch state, IME guard status and count).
+The browser half reports its runtime state to the host, which writes `~/.dsh/state/composer-enter.json` (intercept count, last intercept time, switch state, IME guard status and count, and multiline voice recovery count and time).
 
 ## Self-test
 
